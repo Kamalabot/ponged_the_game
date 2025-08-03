@@ -1,0 +1,80 @@
+[gd_scene load_steps=9 format=3 uid="uid://b0tsyov340slo"]
+
+[ext_resource type="Script" uid="uid://jwnqqcypf1nu" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://e7emn4nlgjgu" path="res://scenes/paddle.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://b8u7i0g4svkcc" path="res://scenes/aipaddle.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://pendcwdterxo" path="res://scenes/ball.tscn" id="3_lnu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(800, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(819, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p57ef"]
+size = Vector2(22, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(31.5, 591)
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_lbhrr")
+
+[node name="paddle" parent="." instance=ExtResource("1_yqjtg")]
+position = Vector2(36, 41)
+rotation = 1.5708
+scale = Vector2(0.574039, 0.678261)
+
+[node name="aipaddle" parent="." instance=ExtResource("2_lnu2h")]
+position = Vector2(783, 24)
+rotation = 1.5708
+scale = Vector2(0.604596, 0.6)
+
+[node name="ball" parent="." instance=ExtResource("3_lnu2h")]
+unique_name_in_owner = true
+position = Vector2(720, 80)
+scale = Vector2(0.590793, 0.516529)
+
+[node name="ui" type="CanvasLayer" parent="."]
+
+[node name="Playerscore" type="Label" parent="ui"]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Player Score"
+
+[node name="AiScore" type="Label" parent="ui"]
+unique_name_in_owner = true
+offset_left = 407.0
+offset_top = 1.0
+offset_right = 469.0
+offset_bottom = 24.0
+size_flags_horizontal = 8
+text = "Ai Score"
+
+[node name="leftwall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftwall"]
+position = Vector2(397, -16.5)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="rightwall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightwall"]
+position = Vector2(399, 611)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="leftgoal" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftgoal"]
+position = Vector2(-10, 290)
+shape = SubResource("RectangleShape2D_p57ef")
+
+[node name="rightgoal" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightgoal"]
+position = Vector2(817.25, 296.5)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[connection signal="body_entered" from="leftgoal" to="." method="_on_left_goal_body_entered"]
+[connection signal="body_entered" from="rightgoal" to="." method="_on_right_goal_body_entered"]
